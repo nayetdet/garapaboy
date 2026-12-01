@@ -21,11 +21,12 @@ flash: prepare
 
 monitor: prepare
 	@if [ -z "$$IDF_PATH" ]; then echo "Set IDF_PATH and source its export.sh before monitoring." >&2; exit 1; fi
-	cd $(RETRO_GO_DIR) && . "$$IDF_PATH/export.sh" >/dev/null && PROJECT_NAME=playboyzinho python3 rg_tool.py --target=$(TARGET) --port=$(PORT) monitor launcher
+	cd $(RETRO_GO_DIR)/launcher && . "$$IDF_PATH/export.sh" >/dev/null && python3 "$$IDF_PATH/tools/idf_monitor.py" --port=$(PORT) build/launcher.elf
 
 run:
 	$(MAKE) flash PORT=$(PORT) BAUD=$(BAUD)
 	$(MAKE) monitor PORT=$(PORT)
 
 clean: prepare
+	@if [ -z "$$IDF_PATH" ]; then echo "Set IDF_PATH and source its export.sh before cleaning." >&2; exit 1; fi
 	cd $(RETRO_GO_DIR) && . "$$IDF_PATH/export.sh" >/dev/null && python3 rg_tool.py --target=$(TARGET) clean $(APPS)
