@@ -2,7 +2,7 @@
 .vscode/
 /build/
 
-# KiCad - Arquivos temporários, backups e relatórios
+# KiCad temporary files, backups, and reports
 *.tmp
 *.bak
 *-bak
@@ -12,11 +12,11 @@
 *.lck
 *.log
 
-# Arquivos de fabricação/saída (opcional: remova se quiser guardar Gerber/PDFs no Git)
+# Manufacturing outputs (remove these rules to track Gerber/PDF files)
 /gerber/
 /*.pdf
 
-# Mídia gerada/local; não enviar binários grandes ao GitHub
+# Generated/local media; keep large binaries out of GitHub
 /video.webm
 /video.rgb565
 /audio.pcm
