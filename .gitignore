@@ -1,6 +1,8 @@
 .pio
 .vscode/
 /build/
+__pycache__/
+*.py[cod]
 
 # KiCad temporary files, backups, and reports
 *.tmp

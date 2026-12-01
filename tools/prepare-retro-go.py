@@ -15,6 +15,15 @@ def run(*args):
     subprocess.run(args, check=True)
 
 
+def replace_source(path, original, replacement):
+    contents = path.read_text()
+    if replacement in contents:
+        return
+    if original not in contents:
+        raise SystemExit(f"The pinned Retro-Go source changed: {path}")
+    path.write_text(contents.replace(original, replacement, 1))
+
+
 if not (RETRO_GO / ".git").exists():
     RETRO_GO.parent.mkdir(parents=True, exist_ok=True)
     run("git", "clone", "--filter=blob:none", "--no-checkout", REPOSITORY, str(RETRO_GO))
@@ -48,3 +57,21 @@ if include not in contents:
         1,
     )
     selector.write_text(contents)
+
+launcher = RETRO_GO / "launcher" / "main"
+replace_source(
+    launcher / "gui.c",
+    ".start_screen = rg_settings_get_number(NS_APP, SETTING_START_SCREEN, START_SCREEN_AUTO),",
+    ".start_screen = rg_settings_get_number(NS_APP, SETTING_START_SCREEN, START_SCREEN_BROWSER),",
+)
+replace_source(
+    launcher / "applications.c",
+    '''    application("Nintendo Entertainment System", "nes", "nes fc fds nsf zip", "retro-core", 16);
+    application("Super Nintendo", "snes", "smc sfc zip", "retro-core", 0);
+    application("Nintendo Gameboy", "gb", "gb gbc zip", "retro-core", 0);
+    application("Nintendo Gameboy Color", "gbc", "gbc gb zip", "retro-core", 0);''',
+    '''    application("Nintendo Gameboy", "gb", "gb gbc zip", "retro-core", 0);
+    application("Nintendo Gameboy Color", "gbc", "gbc gb zip", "retro-core", 0);
+    application("Nintendo Entertainment System", "nes", "nes fc fds nsf zip", "retro-core", 16);
+    application("Super Nintendo", "snes", "smc sfc zip", "retro-core", 0);''',
+)

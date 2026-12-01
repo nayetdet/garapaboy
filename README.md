@@ -20,7 +20,7 @@ The first build downloads the pinned Retro-Go revision into the ignored `build/r
 
 ## Game files
 
-Format the microSD card as FAT32. Place legally obtained Game Boy ROMs in `roms/gb/` and Game Boy Color ROMs in `roms/gbc/` at the card root. Supported files use `.gb` and `.gbc` extensions.
+Format the microSD card as FAT32. Place legally obtained Game Boy ROMs in `roms/gb/` and Game Boy Color ROMs in `roms/gbc/` at the card root. Supported files use `.gb` and `.gbc` extensions. On a fresh setup, the launcher opens directly to the Game Boy library; use Start to move to Game Boy Color. ROM names are sorted, and cover previews load from `romart/gb/` and `romart/gbc/` when available.
 
 The in-game menu shortcut is Start+Select. The board's SW10 switch enables the MAX98357A amplifier; the audio output uses the I2S pins in the schematic.
 
