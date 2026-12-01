@@ -16,7 +16,7 @@
 #define RG_SCREEN_BACKLIGHT 0
 #define RG_SCREEN_WIDTH 320
 #define RG_SCREEN_HEIGHT 240
-#define RG_SCREEN_ROTATE 3
+#define RG_SCREEN_ROTATE 1
 #define RG_SCREEN_VISIBLE_AREA {0, 0, 0, 0}
 #define RG_SCREEN_SAFE_AREA {0, 0, 0, 0}
 #define RG_SCREEN_INIT() \
@@ -30,7 +30,7 @@
     ILI9341_CMD(0xC1, 0x12); \
     ILI9341_CMD(0xC5, 0x32, 0x3C); \
     ILI9341_CMD(0xC7, 0x91); \
-    ILI9341_CMD(0x36, 0xE8); \
+    ILI9341_CMD(0x36, 0x28); \
     ILI9341_CMD(0xB1, 0x00, 0x10); \
     ILI9341_CMD(0xB6, 0x0A, 0xA2); \
     ILI9341_CMD(0xF6, 0x01, 0x30); \
