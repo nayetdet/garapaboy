@@ -42,8 +42,8 @@
 #define RG_GAMEPAD_GPIO_MAP { \
     {RG_KEY_UP, .num = GPIO_NUM_38, .pullup = 1, .level = 0}, \
     {RG_KEY_RIGHT, .num = GPIO_NUM_40, .pullup = 1, .level = 0}, \
-    {RG_KEY_DOWN, .num = GPIO_NUM_47, .pullup = 1, .level = 0}, \
-    {RG_KEY_LEFT, .num = GPIO_NUM_21, .pullup = 1, .level = 0}, \
+    {RG_KEY_DOWN, .num = GPIO_NUM_21, .pullup = 1, .level = 0}, \
+    {RG_KEY_LEFT, .num = GPIO_NUM_47, .pullup = 1, .level = 0}, \
     {RG_KEY_A, .num = GPIO_NUM_2, .pullup = 1, .level = 0}, \
     {RG_KEY_B, .num = GPIO_NUM_42, .pullup = 1, .level = 0}, \
     {RG_KEY_START, .num = GPIO_NUM_41, .pullup = 1, .level = 0}, \

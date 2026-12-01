@@ -30,8 +30,8 @@ The in-game menu shortcut is Start+Select. The board's SW10 switch enables the M
 |---|---:|---:|
 | Up | SW6 | 38 |
 | Right | SW5 | 40 |
-| Down | SW8 | 47 |
-| Left | SW7 | 21 |
+| Down | SW7 | 21 |
+| Left | SW8 | 47 |
 | A | SW1 | 2 |
 | B | SW2 | 42 |
 | Start | SW3 | 41 |
