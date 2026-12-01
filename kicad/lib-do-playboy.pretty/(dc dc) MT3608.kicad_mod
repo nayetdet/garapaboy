@@ -183,8 +183,8 @@
 	)
 	(pad "1" thru_hole roundrect
 		(at 0 0)
-		(size 2 2)
-		(drill 1.25)
+		(size 2.2 2.2)
+		(drill 1.5)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(roundrect_rratio 0.07575757576)
@@ -192,8 +192,8 @@
 	)
 	(pad "2" thru_hole circle
 		(at 0 7.62)
-		(size 2 2)
-		(drill 1.25)
+		(size 2.2 2.2)
+		(drill 1.5)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(thermal_bridge_angle 90)
@@ -201,8 +201,8 @@
 	)
 	(pad "3" thru_hole circle
 		(at 30.48 0)
-		(size 2 2)
-		(drill 1.25)
+		(size 2.2 2.2)
+		(drill 1.5)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(thermal_bridge_angle 90)
@@ -210,8 +210,8 @@
 	)
 	(pad "4" thru_hole circle
 		(at 30.48 7.62)
-		(size 2 2)
-		(drill 1.25)
+		(size 2.2 2.2)
+		(drill 1.5)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(thermal_bridge_angle 90)
