@@ -1,4 +1,4 @@
-.PHONY: run build upload monitor reset clean preprocess-video
+.PHONY: run build upload monitor reset clean
 
 BAUD_RATE ?= 115200
 PORT ?=
@@ -25,5 +25,3 @@ reset:
 clean:
 	pio run -t clean
 
-preprocess-video:
-	bash tools/preprocess_video.sh video.webm video.rgb565 audio.pcm
