@@ -1,27 +1,31 @@
-.PHONY: run build upload monitor reset clean
+.DEFAULT_GOAL := build
 
-BAUD_RATE ?= 115200
-PORT ?=
+RETRO_GO_DIR ?= build/retro-go
+TARGET ?= playboyzinho
+PORT ?= /dev/ttyACM0
+BAUD ?= 921600
+APPS ?= launcher retro-core
 
-run: upload monitor
+.PHONY: prepare build flash monitor run clean
 
-build:
-	pio run
+prepare:
+	python3 tools/prepare-retro-go.py
 
-upload:
-	pio run -t upload
+build: prepare
+	@if [ -z "$$IDF_PATH" ]; then echo "Set IDF_PATH and source its export.sh before building." >&2; exit 1; fi
+	cd $(RETRO_GO_DIR) && . "$$IDF_PATH/export.sh" >/dev/null && PROJECT_NAME=playboyzinho python3 rg_tool.py --target=$(TARGET) build-img $(APPS)
 
-monitor:
-	@if [ -n "$(PORT)" ]; then \
-		pio device monitor -b $(BAUD_RATE) -p $(PORT); \
-	else \
-		pio device monitor -b $(BAUD_RATE); \
-	fi
+flash: prepare
+	@if [ -z "$$IDF_PATH" ]; then echo "Set IDF_PATH and source its export.sh before flashing." >&2; exit 1; fi
+	cd $(RETRO_GO_DIR) && . "$$IDF_PATH/export.sh" >/dev/null && PROJECT_NAME=playboyzinho python3 rg_tool.py --target=$(TARGET) --port=$(PORT) --baud=$(BAUD) install $(APPS)
 
-reset:
-	pio run -t reset
-	$(MAKE) monitor
+monitor: prepare
+	@if [ -z "$$IDF_PATH" ]; then echo "Set IDF_PATH and source its export.sh before monitoring." >&2; exit 1; fi
+	cd $(RETRO_GO_DIR) && . "$$IDF_PATH/export.sh" >/dev/null && PROJECT_NAME=playboyzinho python3 rg_tool.py --target=$(TARGET) --port=$(PORT) monitor launcher
 
-clean:
-	pio run -t clean
+run:
+	$(MAKE) flash PORT=$(PORT) BAUD=$(BAUD)
+	$(MAKE) monitor PORT=$(PORT)
 
+clean: prepare
+	cd $(RETRO_GO_DIR) && . "$$IDF_PATH/export.sh" >/dev/null && python3 rg_tool.py --target=$(TARGET) clean $(APPS)
