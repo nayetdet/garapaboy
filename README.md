@@ -6,9 +6,10 @@ The firmware source is pinned to [ducalex/retro-go](https://github.com/ducalex/r
 
 ## Build and flash
 
-Install ESP-IDF 5.3.2, then activate its environment in the shell:
+Install ESP-IDF 5.3.2, set `IDF_PATH` to that checkout, and activate its environment:
 
 ```sh
+export IDF_PATH=/path/to/esp-idf-v5.3.2
 source "$IDF_PATH/export.sh"
 make build
 make flash PORT=/dev/ttyACM0
