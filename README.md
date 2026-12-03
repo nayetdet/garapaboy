@@ -1,15 +1,36 @@
 # Playboyzinho
 
-Playboyzinho is a custom firmware for an ESP32-based video game console, handling display, controls, and game execution.
+Playboyzinho is a handheld retro gaming console powered by ESP32 and Retro-Go.
+
+## Components
+
+- ESP32-S3 development board
+- 2.8-inch TFT touchscreen with microSD slot
+- MAX98357 audio amplifier module and 8 Ω, 1 W speaker
+- Battery, TP4056 charging module, MT3608 boost converter, and battery level indicator
+- Eight push buttons and two SPDT switches
+- microSD card for game storage
+
+## Hardware
+
+### Schematic
+
+![Schematic of the Playboyzinho console](assets/schematic.png)
+
+The [schematic source](kicad/playboyzinho.kicad_sch) is available in `kicad/`.
+
+### PCB
+
+![PCB layout of the Playboyzinho console](assets/pcb.png)
+
+The [PCB source](kicad/playboyzinho.kicad_pcb) is available in `kicad/`.
 
 ## Getting started
 
-Copy your Game Boy and Game Boy Color game files to a microSD card:
-
-- `roms/gb/` for Game Boy games (`.gb`)
-- `roms/gbc/` for Game Boy Color games (`.gbc`)
-
-Insert the card and turn on the console. Use the directional buttons to navigate, A to confirm, and B to go back. Press Start+Select during a game to open the menu.
+1. [Build and install](#build-and-install) the firmware on the console.
+2. Copy your supported game files to the corresponding system folders under `roms/` on a microSD card. See the [Retro-Go documentation](https://github.com/ducalex/retro-go) for supported systems and folder names.
+3. Insert the microSD card and turn on the console.
+4. Use the directional buttons to browse your games, **A** to select, and **B** to go back. During a game, press **Start + Select** to open the menu.
 
 ## Build and install
 
