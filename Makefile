@@ -6,7 +6,7 @@ PORT ?= /dev/ttyACM0
 BAUD ?= 921600
 
 setup:
-	python3 tools/prepare-retro-go.py
+	python3 tools/setup-retro-go.py
 
 build: setup
 	cd build/retro-go && PROJECT_NAME=playboyzinho python3 rg_tool.py --target=playboyzinho build-img launcher retro-core
