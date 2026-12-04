@@ -3326,6 +3326,106 @@
 		)
 		(uuid "2e026e65-d088-47a4-b71f-d5976daef524")
 	)
+	(text "botão 4"
+		(exclude_from_sim no)
+		(at 201.422 138.684 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "30e3d4bc-9b54-44eb-b3dc-95e5f8684046")
+	)
+	(text "alavanca de áudio"
+		(exclude_from_sim no)
+		(at 177.546 68.326 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "42bd1492-87e4-4dc5-8bf3-3605def5d8e0")
+	)
+	(text "botão 8"
+		(exclude_from_sim no)
+		(at 162.052 118.11 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "46b646a0-8893-4dbe-a661-325947908f5a")
+	)
+	(text "botão 7"
+		(exclude_from_sim no)
+		(at 174.752 130.556 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "7b4de041-a53d-4138-845a-bfc0d1c8f3e3")
+	)
+	(text "botão 5"
+		(exclude_from_sim no)
+		(at 187.452 117.856 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "93853360-3ddd-4996-86c9-3a76fef44dd7")
+	)
+	(text "alavanca geral"
+		(exclude_from_sim no)
+		(at 99.568 112.268 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "99c6b705-2db4-481d-bd55-ac78ac8c2be3")
+	)
+	(text "botão 1"
+		(exclude_from_sim no)
+		(at 252.73 113.03 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "a59e049e-b107-49d7-906f-c918b781b54c")
+	)
+	(text "botão 3"
+		(exclude_from_sim no)
+		(at 215.392 138.938 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "adfa2b31-e8e1-4867-be06-e6146c20dc31")
+	)
+	(text "botão 6"
+		(exclude_from_sim no)
+		(at 175.514 105.156 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "bdc59edb-ee76-43e4-936f-4babf3a0551b")
+	)
+	(text "botão 2"
+		(exclude_from_sim no)
+		(at 240.538 126.238 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "f93a9487-45b7-4b37-b03c-a41678a6682d")
+	)
 	(junction
 		(at 180.34 128.27)
 		(diameter 0)
@@ -7547,7 +7647,7 @@
 				)
 			)
 		)
-		(property "Value" "(Speaker) 8R 1W"
+		(property "Value" "Speaker"
 			(at 241.3 40.64 0)
 			(show_name no)
 			(do_not_autoplace no)
